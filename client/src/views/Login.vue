@@ -59,6 +59,8 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 
+
+const API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api`;
 const router = useRouter();
 
 const email = ref('');
@@ -75,7 +77,7 @@ const login = async () => {
 
   try {
     const response = await fetch(
-      'http://localhost:5000/api/auth/login',
+      `${API_URL}/auth/login`,
       {
         method: 'POST',
         headers: {

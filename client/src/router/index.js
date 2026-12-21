@@ -9,6 +9,8 @@ import Register from '../views/Register.vue';
 import Login from '../views/Login.vue';
 import AdminDashboard from '../views/AdminDashboard.vue';
 
+
+const API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api`;
 const routes = [
   {
     path: '/',
@@ -60,7 +62,7 @@ router.beforeEach(async (to) => {
   if (to.meta.requiresAdmin) {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/auth/me',
+        `${API_URL}/auth/me`,
         {
           credentials: 'include'
         }
@@ -85,5 +87,4 @@ router.beforeEach(async (to) => {
 });
 
 export default router;
-
 

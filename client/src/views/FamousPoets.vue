@@ -1,4 +1,5 @@
 
+
 <template>
   <div class="container py-5">
     <!-- Page Heading -->
@@ -106,7 +107,7 @@ const loading = ref(true);
 const error = ref('');
 const failedImages = ref([]);
 
-const API_URL = 'http://localhost:5000/api';
+const API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api`;
 
 // Get poets and poems from the backend
 const fetchData = async () => {
@@ -295,4 +296,5 @@ onMounted(() => {
   }
 }
 </style>
+
 

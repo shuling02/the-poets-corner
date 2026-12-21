@@ -1,6 +1,8 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 
+
+const API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api`;
 const comments = ref([]);
 const loading = ref(true);
 const error = ref('');
@@ -17,7 +19,7 @@ const authError = ref('');
 const fetchCurrentUser = async () => {
   try {
     const response = await fetch(
-      'http://localhost:5000/api/auth/me',
+      `${API_URL}/auth/me`,
       {
         credentials: 'include'
       }
@@ -40,7 +42,7 @@ const fetchCurrentUser = async () => {
 
 const fetchComments = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/comments');
+    const response = await fetch(`${API_URL}/comments`);
 
     if (!response.ok) {
       throw new Error('Failed to load comments.');
@@ -56,7 +58,7 @@ const fetchComments = async () => {
 
 const fetchPoems = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/poems');
+    const response = await fetch(`${API_URL}/poems`);
 
     if (!response.ok) {
       throw new Error('Failed to load poems.');
@@ -80,7 +82,7 @@ const submitComment = async () => {
   try {
     submitting.value = true;
 
-    const response = await fetch('http://localhost:5000/api/comments', {
+    const response = await fetch(`${API_URL}/comments`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

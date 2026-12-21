@@ -1,14 +1,15 @@
-
 <script setup>
 import { ref, onMounted } from 'vue';
 
+
+const API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api`;
 const poems = ref([]);
 const loading = ref(true);
 const error = ref('');
 
 const fetchPoems = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/poems');
+    const response = await fetch(`${API_URL}/poems`);
 
     if (!response.ok) {
       throw new Error('Failed to retrieve poems');

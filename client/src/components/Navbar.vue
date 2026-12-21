@@ -2,6 +2,8 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 
+
+const API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api`;
 const router = useRouter();
 
 const currentUser = ref(null);
@@ -9,7 +11,7 @@ const authLoading = ref(true);
 
 const fetchCurrentUser = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/auth/me', {
+    const response = await fetch(`${API_URL}/auth/me`, {
       credentials: 'include'
     });
 
@@ -29,7 +31,7 @@ const fetchCurrentUser = async () => {
 
 const logout = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/auth/logout', {
+    const response = await fetch(`${API_URL}/auth/logout`, {
       method: 'POST',
       credentials: 'include'
     });

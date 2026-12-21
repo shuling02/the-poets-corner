@@ -1,7 +1,8 @@
-
 <script setup>
 import { ref, onMounted } from 'vue';
 
+
+const API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api`;
 const poems = ref([]);
 const searchTitle = ref('');
 const selectedCentury = ref('');
@@ -37,7 +38,7 @@ const fetchPoems = async () => {
     }
 
     const response = await fetch(
-      `http://localhost:5000/api/poems?${params.toString()}`
+      `${API_URL}/poems?${params.toString()}`
     );
 
     if (!response.ok) {
